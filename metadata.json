@@ -1,0 +1,8 @@
+{
+  "name": "AtelierBlox",
+  "description": "Collaborative 2D classic clothing & 3D layered UGC studio for Roblox creators with real-time multiplayer rooms and multi-AI co-pilot.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

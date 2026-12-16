@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html,
+  body {
+    background-color: #0C0D10;
+    color: #F1F3F5;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Legacy viewport height fallbacks for iOS 10.1 Safari bottom toolbar */
+@utility h-screen-safe {
+  height: 100vh;
+  height: 100dvh;
+}
+
+@utility min-h-screen-safe {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Vendor-prefixed utilities for legacy WebKit (Safari 10.1 / Android 8.1) */
+.legacy-sticky {
+  position: -webkit-sticky;
+  position: sticky;
+}
+
+.legacy-select-none {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.legacy-scroll-touch {
+  -webkit-overflow-scrolling: touch;
+}
+
+.legacy-backdrop {
+  background-color: #121218;
+  background-color: rgba(18, 18, 24, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.touch-none-canvas {
+  touch-action: none;
+  -ms-touch-action: none;
+}
+
+/* Flexbox gap fallback for Safari < 14.1 (iOS 10.1.1) */
+@supports not (gap: 1px) {
+  .flex > * + * {
+    margin-left: 0.375rem;
+  }
+  .flex-col > * + * {
+    margin-left: 0;
+    margin-top: 0.375rem;
+  }
+  .grid > * {
+    margin: 0.25rem;
+  }
+}
+
+/* Custom sleek studio scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111318;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A2E39;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3B4150;
+}
+
+/* Checkerboard background for transparent 2D canvas preview */
+.canvas-checkerboard {
+  background-color: #181B22;
+  background-image:
+    linear-gradient(45deg, #21252E 25%, transparent 25%),
+    linear-gradient(-45deg, #21252E 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #21252E 75%),
+    linear-gradient(-45deg, transparent 75%, #21252E 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
